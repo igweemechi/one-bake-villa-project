@@ -1,0 +1,3253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OneBakeVilla - The Centre Piece</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="icon" href="IMG/BRAND_LOGO/one bake b_logo_for_tab.png">
+    <style>
+      body {
+        background-color: #F5DFBF;
+        color: #333;
+        font-family: "Helvetica Neue", sans-serif;
+      }
+      .dark-beige {
+        background-color: #47180E;
+      }
+      .hover-dark-beige:hover {
+        background-color: #FAEBD4;
+      }
+      .cart-btn {
+        position: fixed;
+        right: 30px;
+        bottom: 30px;
+        z-index: 100;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+      .menu-category {
+        scroll-margin-top: 100px;
+      }
+      .cart-item-remove:hover {
+        color: #524137;
+      }
+      .price-tag {
+        background-color: #333;
+        color: #fff;
+      }
+      .slideshow-container {
+        position: relative;
+        overflow: hidden;
+        height: 192px;
+      }
+      .slideshow {
+        position: relative;
+        height: 100%;
+      }
+      .slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+        object-fit: cover;
+      }
+      .slide.active {
+        opacity: 1;
+      }
+      .slide-indicators {
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 5px;
+      }
+      .indicator {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+      }
+      .indicator.active {
+        background-color: #fff;
+      }
+      .slide-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 40px;
+        height: 40px;
+        background: rgba(0, 0, 0, 0.5);
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        z-index: 10;
+      }
+      .slide-nav.prev {
+        left: 10px;
+      }
+      .slide-nav.next {
+        right: 10px;
+      }
+      .slide-nav:hover {
+        background: rgba(0, 0, 0, 0.8);
+      }
+      .toast {
+        position: fixed;
+        right: 1rem;
+        bottom: 5.5rem;
+        background: #524137;
+        color: #fff;
+        padding: 0.6rem 0.9rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+        z-index: 200;
+      }
+      .disabled-btn {
+        opacity: 0.5;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="dark-beige text-white sticky top-0 z-50 shadow-md">
+      <div
+        class="container mx-auto px-4 py-3 flex justify-between items-center"
+      >
+        <div class="flex items-center space-x-2">
+          <img
+            src="IMG/BRAND_LOGO/one bake b_logo_wh_&_gold.png"
+            alt="OneBakeVilla Logo"
+            class="w-24 h-24"
+          />
+          <h1 class="text-4xl font-bold">OneBakeVilla</h1>
+        </div>
+        <!-- <div class="hidden md:flex space-x-6">
+          <a href="#banana-bread" class="hover:text-black transition"
+            >Banana Bread</a
+          >
+          <a href="#cakes" class="hover:text-black transition">Cakes</a>
+          <a href="#Shawarma" class="hover:text-black transition">Shawarma</a>
+          <a href="#Milkshake" class="hover:text-black transition">Milkshake</a>
+          <a href="#Treatbox" class="hover:text-black transition">Treatbox</a>
+          <a href="#cat5" class="hover:text-black transition">Cake Loaves</a>
+        </div> -->
+        <div class="flex items-center space-x-4">
+          <a
+            href="https://tiktok.com/@grubsnsmile"
+            target="_blank"
+            class="hover:text-black transition"
+            ><i data-feather="video" class="w-5 h-5"></i
+          ></a>
+          <a
+            href="https://api.whatsapp.com/send/?phone=61430401154&text&type=phone_number&app_absent=0"
+            target="_blank"
+            class="hover:text-black transition"
+            ><i data-feather="phone" class="w-5 h-5"></i
+          ></a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      class="relative h-96 flex items-center justify-center bg-cover bg-center"
+      style="
+        background-image: url('/IMG/BRAND_LOGO/EXPLORE.jpg'); height: 60vh;
+      "
+    >
+      <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+      <div class="relative z-10 text-center px-4">
+        <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">
+          OneBakeVilla
+        </h1>
+        <p class="text-xl md:text-2xl text-white mb-8">
+          The Centre Piece..
+        </p>
+        <a
+          href="#menu"
+          class="bg-white text-black px-6 py-3 rounded-full font-medium hover:bg-gray-200 transition"
+          >Explore Menu</a
+        >
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="container mx-auto px-4 py-16">
+      <!-- Classic Layer Cakes -->
+      <div id="banana-bread" class="menu-category mb-20">
+        <h2
+          class="text-3xl font-bold mb-8 text-center border-b-2 border-gray-300 pb-4"
+        >
+          🍰  Classic Layer Cakes
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Classic Layer Cakes/Chocolate Cake/CHO1 (1).jpg"
+                  alt="Classic Layer Cakes/Chocolate Cake/CHO1 (1)"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Classic Layer Cakes/Chocolate Cake/CHO1 (2).jpg"
+                  alt="Classic Layer Cakes/Chocolate Cake/CHO1 (2)"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Classic Layer Cakes/Chocolate Cake/CHO1 (3).jpg"
+                  alt="Classic Layer Cakes/Chocolate Cake/CHO1 (3)"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Classic Layer Cakes/Chocolate Cake/CHO1 (4).jpg"
+                  alt="Classic Layer Cakes/Chocolate Cake/CHO1 (4)"
+                  class="slide"
+                />
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Chocolate Cake</h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-0"
+                      value="Mini"
+                      class="mr-2"
+                    />
+                    <span>Mini</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$1,500</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-0"
+                      value="Midi"
+                      class="mr-2"
+                    />
+                    <span>Midi</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$5,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-0"
+                      value="Regular"
+                      class="mr-2"
+                    />
+                    <span>Regular</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$7,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-0"
+                      value="Maxi"
+                      class="mr-2"
+                    />
+                    <span>Maxi</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$10,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Classic Layer Cakes/Red Velvet Cake/RED_VELVET_CAKE (1).jpg"
+                  alt="Red Velvet Cake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Classic Layer Cakes/Red Velvet Cake/RED_VELVET_CAKE (2).jpg"
+                  alt="Red Velvet Cake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Classic Layer Cakes/Red Velvet Cake/RED_VELVET_CAKE (3).jpg"
+                  alt="Red Velvet Cake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Classic Layer Cakes/Red Velvet Cake/RED_VELVET_CAKE (4).jpg"
+                  alt="Red Velvet Cake 4"
+                  class="slide"
+                />
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Red Velvet Cake</h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-0"
+                      value="Mini"
+                      class="mr-2"
+                    />
+                    <span>Mini</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$1,500</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-0"
+                      value="Midi"
+                      class="mr-2"
+                    />
+                    <span>Midi</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$5,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-0"
+                      value="Regular"
+                      class="mr-2"
+                    />
+                    <span>Regular</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$7,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-0"
+                      value="Maxi"
+                      class="mr-2"
+                    />
+                    <span>Maxi</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$10,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Classic Layer Cakes/Vanilla Cake/VAN_CAKE (1).jpg"
+                  alt="Vanilla Cake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Classic Layer Cakes/Vanilla Cake/VAN_CAKE (2).jpg"
+                  alt="Vanilla Cake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Classic Layer Cakes/Vanilla Cake/VAN_CAKE (3).jpg"
+                  alt="Vanilla Cake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Classic Layer Cakes/Vanilla Cake/VAN_CAKE (4).jpg"
+                  alt="Vanilla Cake 4"
+                  class="slide"
+                />
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Vanilla Cake</h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-1"
+                      value="Mini"
+                      class="mr-2"
+                    />
+                    <span>Mini</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$1,700</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-1"
+                      value="Midi"
+                      class="mr-2"
+                    />
+                    <span>Midi</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$5,500</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-1"
+                      value="Regular"
+                      class="mr-2"
+                    />
+                    <span>Regular</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$8,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-1"
+                      value="Maxi"
+                      class="mr-2"
+                    />
+                    <span>Maxi</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$11,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Classic Layer Cakes/Carrot Cake/CARROT_CAKE (1).jpg"
+                  alt="Carrot Cake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Classic Layer Cakes/Carrot Cake/CARROT_CAKE (2).jpg"
+                  alt="Carrot Cake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Classic Layer Cakes/Carrot Cake/CARROT_CAKE (3).jpg"
+                  alt="Carrot Cake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Classic Layer Cakes/Carrot Cake/CARROT_CAKE (4).jpg"
+                  alt="Carrot Cake 4"
+                  class="slide"
+                />
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Carrot Cake</h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-2"
+                      value="Mini"
+                      class="mr-2"
+                    />
+                    <span>Mini</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$2,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-2"
+                      value="Midi"
+                      class="mr-2"
+                    />
+                    <span>Midi</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$6,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-2"
+                      value="Regular"
+                      class="mr-2"
+                    />
+                    <span>Regular</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$8,500</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-2"
+                      value="Maxi"
+                      class="mr-2"
+                    />
+                    <span>Maxi</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$11,500</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Classic Layer Cakes/Black Forest Cake/BLACK_FOREST_CAKE (1).jpg"
+                  alt="Black Forest Cake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Classic Layer Cakes/Black Forest Cake/BLACK_FOREST_CAKE (2).jpg"
+                  alt="Black Forest Cake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Classic Layer Cakes/Black Forest Cake/BLACK_FOREST_CAKE (3).jpg"
+                  alt="Black Forest Cake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Classic Layer Cakes/Black Forest Cake/BLACK_FOREST_CAKE (4).jpg"
+                  alt="Black Forest Cake 3"
+                  class="slide"
+                />
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Black Forest Cake</h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-3"
+                      value="Mini"
+                      class="mr-2"
+                    />
+                    <span>Mini</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$2,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-3"
+                      value="Midi"
+                      class="mr-2"
+                    />
+                    <span>Midi</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$7,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-3"
+                      value="Regular"
+                      class="mr-2"
+                    />
+                    <span>Regular</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$9,500</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-0-3"
+                      value="Maxi"
+                      class="mr-2"
+                    />
+                    <span>Maxi</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$13,500</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- fruit & spice cakes -->
+      <div id="cakes" class="menu-category mb-20">
+        <h2
+          class="text-3xl font-bold mb-8 text-center border-b-2 border-gray-300 pb-4"
+        >
+          🍓 Fruit & Spice Cakes
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Lemon Cake/LEMON_CAKE (1).jpg"
+                  alt="Lemon Cake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Lemon Cake/LEMON_CAKE (2).jpg"
+                  alt="Lemon Cake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Lemon Cake/LEMON_CAKE (3).jpg"
+                  alt="Lemon Cake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Lemon Cake/LEMON_CAKE (4).jpg"
+                  alt="Lemon Cake 4"
+                  class="slide"
+                />
+                <!-- <img
+                  src="https://grubsnsmile.com//uploads/20251018_113347_65b2d6cb.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 5"
+                  class="slide"
+                />
+                <img
+                  src="https://grubsnsmile.com//uploads/20251018_113431_b29a370a.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 6"
+                  class="slide"
+                /> -->
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">
+                Lemon Cake
+              </h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value="Bento"
+                      class="mr-2"
+                    />
+                    <span>Bento</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$15,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='6"'
+                      class="mr-2"
+                    />
+                    <span>6&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$28,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='8"'
+                      class="mr-2"
+                    />
+                    <span>8&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$34,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='10"'
+                      class="mr-2"
+                    />
+                    <span>10&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$40,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='12"'
+                      class="mr-2"
+                    />
+                    <span>12&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$44,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Pineapple Upside-Down Cake/PINEAPPLE_DOWN_CAKE (1).jpg"
+                  alt="Pineapple Upside-Down Cake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Pineapple Upside-Down Cake/PINEAPPLE_DOWN_CAKE (2).jpg"
+                  alt="Pineapple Upside-Down Cake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Pineapple Upside-Down Cake/PINEAPPLE_DOWN_CAKE (3).jpg"
+                  alt="Pineapple Upside-Down Cake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Pineapple Upside-Down Cake/PINEAPPLE_DOWN_CAKE (4).jpg"
+                  alt="Pineapple Upside-Down Cake 4"
+                  class="slide"
+                />
+                <!-- <img
+                  src="https://grubsnsmile.com//uploads/20251018_113347_65b2d6cb.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 5"
+                  class="slide"
+                />
+                <img
+                  src="https://grubsnsmile.com//uploads/20251018_113431_b29a370a.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 6"
+                  class="slide"
+                /> -->
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">
+                Pineapple Upside-Down Cake
+              </h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value="Bento"
+                      class="mr-2"
+                    />
+                    <span>Bento</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$15,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='6"'
+                      class="mr-2"
+                    />
+                    <span>6&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$28,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='8"'
+                      class="mr-2"
+                    />
+                    <span>8&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$34,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='10"'
+                      class="mr-2"
+                    />
+                    <span>10&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$40,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='12"'
+                      class="mr-2"
+                    />
+                    <span>12&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$44,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Apple Cake/APPLE_CAKE (1).jpg"
+                  alt="Apple Cake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Apple Cake/APPLE_CAKE (2).jpg"
+                  alt="Apple Cake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Apple Cake/APPLE_CAKE (3).jpg"
+                  alt="Apple Cake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Apple Cake/APPLE_CAKE (4).jpg"
+                  alt="Apple Cake 4"
+                  class="slide"
+                />
+                <!-- <img
+                  src="https://grubsnsmile.com//uploads/20251018_113347_65b2d6cb.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 5"
+                  class="slide"
+                />
+                <img
+                  src="https://grubsnsmile.com//uploads/20251018_113431_b29a370a.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 6"
+                  class="slide"
+                /> -->
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">
+                Apple Cake
+              </h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value="Bento"
+                      class="mr-2"
+                    />
+                    <span>Bento</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$15,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='6"'
+                      class="mr-2"
+                    />
+                    <span>6&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$28,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='8"'
+                      class="mr-2"
+                    />
+                    <span>8&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$34,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='10"'
+                      class="mr-2"
+                    />
+                    <span>10&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$40,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='12"'
+                      class="mr-2"
+                    />
+                    <span>12&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$44,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Banana Cake/BANANA_CAKE (1).jpg"
+                  alt="Banana Cake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Banana Cake/BANANA_CAKE (2).jpg"
+                  alt="Banana Cake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Banana Cake/BANANA_CAKE (3).jpg"
+                  alt="Banana Cake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Banana Cake/BANANA_CAKE (4).jpg"
+                  alt="Banana Cake 4"
+                  class="slide"
+                />
+                <!-- <img
+                  src="https://grubsnsmile.com//uploads/20251018_113347_65b2d6cb.jpeg"
+                  alt="Banana Cake 5"
+                  class="slide"
+                />
+                <img
+                  src="https://grubsnsmile.com//uploads/20251018_113431_b29a370a.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 6"
+                  class="slide"
+                /> -->
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">
+                Banana Cake
+              </h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value="Bento"
+                      class="mr-2"
+                    />
+                    <span>Bento</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$15,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='6"'
+                      class="mr-2"
+                    />
+                    <span>6&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$28,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='8"'
+                      class="mr-2"
+                    />
+                    <span>8&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$34,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='10"'
+                      class="mr-2"
+                    />
+                    <span>10&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$40,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='12"'
+                      class="mr-2"
+                    />
+                    <span>12&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$44,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Hummingbird Cake/HUMMINGBIRD_CAKE (1).jpg"
+                  alt="Hummingbird Cake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Hummingbird Cake/HUMMINGBIRD_CAKE (2).jpg"
+                  alt="Hummingbird Cake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Hummingbird Cake/HUMMINGBIRD_CAKE (3).jpg"
+                  alt="Hummingbird Cake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Hummingbird Cake/HUMMINGBIRD_CAKE (4).jpg"
+                  alt="Hummingbird Cake 4"
+                  class="slide"
+                />
+                <!-- <img
+                  src="https://grubsnsmile.com//uploads/20251018_113347_65b2d6cb.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 5"
+                  class="slide"
+                />
+                <img
+                  src="https://grubsnsmile.com//uploads/20251018_113431_b29a370a.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 6"
+                  class="slide"
+                /> -->
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">
+                Hummingbird Cake
+              </h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value="Bento"
+                      class="mr-2"
+                    />
+                    <span>Bento</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$15,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='6"'
+                      class="mr-2"
+                    />
+                    <span>6&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$28,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='8"'
+                      class="mr-2"
+                    />
+                    <span>8&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$34,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='10"'
+                      class="mr-2"
+                    />
+                    <span>10&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$40,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='12"'
+                      class="mr-2"
+                    />
+                    <span>12&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$44,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Fruitcake/FRUIT_CAKE (1).jpg"
+                  alt="Fruitcake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Fruitcake/FRUIT_CAKE (2).jpg"
+                  alt="Fruitcake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Fruitcake/FRUIT_CAKE (3).jpg"
+                  alt="Fruitcake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Fruit & Spice Cakes/Fruitcake/FRUIT_CAKE (4).jpg"
+                  alt="Fruitcake 4"
+                  class="slide"
+                />
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Fruit Cake</h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-1"
+                      value="Bento"
+                      class="mr-2"
+                    />
+                    <span>Bento</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$9,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-1"
+                      value='6"'
+                      class="mr-2"
+                    />
+                    <span>6&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$12,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-1"
+                      value='8"'
+                      class="mr-2"
+                    />
+                    <span>8&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$15,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-1"
+                      value='10"'
+                      class="mr-2"
+                    />
+                    <span>10&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$18,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-1"
+                      value='12"'
+                      class="mr-2"
+                    />
+                    <span>12&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$20,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+      <!-- Cakes with Unique Textures -->
+      <div id="cakes" class="menu-category mb-20">
+        <h2
+          class="text-3xl font-bold mb-8 text-center border-b-2 border-gray-300 pb-4"
+        >
+          🍮 Cakes with Unique Textures
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Cakes with Unique Textures/Cheesecake/CHEESECAKE (1).jpg"
+                  alt="Cheesecake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Cheesecake/CHEESECAKE (2).jpg"
+                  alt="Cheesecake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Cheesecake/CHEESECAKE (3).jpg"
+                  alt="Cheesecake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Cheesecake/CHEESECAKE (4).jpg"
+                  alt="Cheesecake 4"
+                  class="slide"
+                />
+                <!-- <img
+                  src="https://grubsnsmile.com//uploads/20251018_113347_65b2d6cb.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 5"
+                  class="slide"
+                />
+                <img
+                  src="https://grubsnsmile.com//uploads/20251018_113431_b29a370a.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 6"
+                  class="slide"
+                /> -->
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">
+                Cheese Cake
+              </h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value="Bento"
+                      class="mr-2"
+                    />
+                    <span>Bento</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$15,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='6"'
+                      class="mr-2"
+                    />
+                    <span>6&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$28,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='8"'
+                      class="mr-2"
+                    />
+                    <span>8&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$34,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='10"'
+                      class="mr-2"
+                    />
+                    <span>10&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$40,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='12"'
+                      class="mr-2"
+                    />
+                    <span>12&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$44,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Cakes with Unique Textures/Pound Cake/POUND_CAKE (1).jpg"
+                  alt="Pound Cake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Pound Cake/POUND_CAKE (2).jpg"
+                  alt="Pound Cake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Pound Cake/POUND_CAKE (3).jpg"
+                  alt="Pound Cake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Pound Cake/POUND_CAKE (4).jpg"
+                  alt="Pound Cakee 4"
+                  class="slide"
+                />
+                <!-- <img
+                  src="https://grubsnsmile.com//uploads/20251018_113347_65b2d6cb.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 5"
+                  class="slide"
+                />
+                <img
+                  src="https://grubsnsmile.com//uploads/20251018_113431_b29a370a.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 6"
+                  class="slide"
+                /> -->
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">
+                Pound Cake
+              </h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value="Bento"
+                      class="mr-2"
+                    />
+                    <span>Bento</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$15,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='6"'
+                      class="mr-2"
+                    />
+                    <span>6&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$28,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='8"'
+                      class="mr-2"
+                    />
+                    <span>8&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$34,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='10"'
+                      class="mr-2"
+                    />
+                    <span>10&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$40,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='12"'
+                      class="mr-2"
+                    />
+                    <span>12&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$44,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Cakes with Unique Textures/Sponge Cake/SPONGE_CAKE (1).jpg"
+                  alt="Sponge Cake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Sponge Cake/SPONGE_CAKE (2).jpg"
+                  alt="Sponge Cake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Sponge Cake/SPONGE_CAKE (3).jpg"
+                  alt="Sponge Cake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Sponge Cake/SPONGE_CAKE (4).jpg"
+                  alt="Sponge Cake 4"
+                  class="slide"
+                />
+                <!-- <img
+                  src="https://grubsnsmile.com//uploads/20251018_113347_65b2d6cb.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 5"
+                  class="slide"
+                />
+                <img
+                  src="https://grubsnsmile.com//uploads/20251018_113431_b29a370a.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 6"
+                  class="slide"
+                /> -->
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">
+                Sponge Cake
+              </h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value="Bento"
+                      class="mr-2"
+                    />
+                    <span>Bento</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$15,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='6"'
+                      class="mr-2"
+                    />
+                    <span>6&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$28,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='8"'
+                      class="mr-2"
+                    />
+                    <span>8&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$34,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='10"'
+                      class="mr-2"
+                    />
+                    <span>10&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$40,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='12"'
+                      class="mr-2"
+                    />
+                    <span>12&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$44,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Cakes with Unique Textures/Angel Food Cake/ANGEL_FOOD_CAKE (1).jpg"
+                  alt="Angel Food Cake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Angel Food Cake/ANGEL_FOOD_CAKE (2).jpg"
+                  alt="Angel Food Cake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Angel Food Cake/ANGEL_FOOD_CAKE (3).jpg"
+                  alt="Angel Food Cake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Angel Food Cake/ANGEL_FOOD_CAKE (4).jpg"
+                  alt="Angel Food Cake 4"
+                  class="slide"
+                />
+                <!-- <img
+                  src="https://grubsnsmile.com//uploads/20251018_113347_65b2d6cb.jpeg"
+                  alt="Banana Cake 5"
+                  class="slide"
+                />
+                <img
+                  src="https://grubsnsmile.com//uploads/20251018_113431_b29a370a.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 6"
+                  class="slide"
+                /> -->
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">
+                Angel Food Cake
+              </h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value="Bento"
+                      class="mr-2"
+                    />
+                    <span>Bento</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$15,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='6"'
+                      class="mr-2"
+                    />
+                    <span>6&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$28,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='8"'
+                      class="mr-2"
+                    />
+                    <span>8&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$34,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='10"'
+                      class="mr-2"
+                    />
+                    <span>10&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$40,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='12"'
+                      class="mr-2"
+                    />
+                    <span>12&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$44,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Cakes with Unique Textures/Flourless Chocolate Cake/FLOURLESS_CHO_CAKE (1).jpg"
+                  alt="Flourless Chocolate Cake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Flourless Chocolate Cake/FLOURLESS_CHO_CAKE (2).jpg"
+                  alt="Flourless Chocolate Cake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Flourless Chocolate Cake/FLOURLESS_CHO_CAKE (3).jpg"
+                  alt="Flourless Chocolate Cake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Flourless Chocolate Cake/FLOURLESS_CHO_CAKE (4).jpg"
+                  alt="Flourless Chocolate Cake 4"
+                  class="slide"
+                />
+                <!-- <img
+                  src="https://grubsnsmile.com//uploads/20251018_113347_65b2d6cb.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 5"
+                  class="slide"
+                />
+                <img
+                  src="https://grubsnsmile.com//uploads/20251018_113431_b29a370a.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 6"
+                  class="slide"
+                /> -->
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">
+                Flourless Chocolate Cake
+              </h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value="Bento"
+                      class="mr-2"
+                    />
+                    <span>Bento</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$15,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='6"'
+                      class="mr-2"
+                    />
+                    <span>6&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$28,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='8"'
+                      class="mr-2"
+                    />
+                    <span>8&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$34,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='10"'
+                      class="mr-2"
+                    />
+                    <span>10&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$40,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='12"'
+                      class="mr-2"
+                    />
+                    <span>12&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$44,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Cakes with Unique Textures/Bundt Cake/BUNDT_CAKE (1).jpg"
+                  alt="Bundt Cake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Bundt Cake/BUNDT_CAKE (2).jpg"
+                  alt="Bundt Cake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Bundt Cake/BUNDT_CAKE (3).jpg"
+                  alt="Bundt Cake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Cakes with Unique Textures/Bundt Cake/BUNDT_CAKE (4).jpg"
+                  alt="Bundt Cake 4"
+                  class="slide"
+                />
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Bundt Cake</h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-1"
+                      value="Bento"
+                      class="mr-2"
+                    />
+                    <span>Bento</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$9,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-1"
+                      value='6"'
+                      class="mr-2"
+                    />
+                    <span>6&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$12,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-1"
+                      value='8"'
+                      class="mr-2"
+                    />
+                    <span>8&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$15,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-1"
+                      value='10"'
+                      class="mr-2"
+                    />
+                    <span>10&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$18,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-1"
+                      value='12"'
+                      class="mr-2"
+                    />
+                    <span>12&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$20,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+      <!-- Coffee & Liqueur Cakes -->
+      <div id="cakes" class="menu-category mb-20">
+        <h2
+          class="text-3xl font-bold mb-8 text-center border-b-2 border-gray-300 pb-4"
+        >
+          ☕ Coffee & Liqueur Cakes
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Coffee & Liqueur Cakes/Tiramisu/TIRAMISU (1).jpg"
+                  alt="Tiramisu 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Coffee & Liqueur Cakes/Tiramisu/TIRAMISU (2).jpg"
+                  alt="Tiramisu 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Coffee & Liqueur Cakes/Tiramisu/TIRAMISU (3).jpg"
+                  alt="Tiramisu 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Coffee & Liqueur Cakes/Tiramisu/TIRAMISU (4).jpg"
+                  alt="Tiramisu 4"
+                  class="slide"
+                />
+                <!-- <img
+                  src="https://grubsnsmile.com//uploads/20251018_113347_65b2d6cb.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 5"
+                  class="slide"
+                />
+                <img
+                  src="https://grubsnsmile.com//uploads/20251018_113431_b29a370a.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 6"
+                  class="slide"
+                /> -->
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">
+                Tiramisu
+              </h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value="Bento"
+                      class="mr-2"
+                    />
+                    <span>Bento</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$15,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='6"'
+                      class="mr-2"
+                    />
+                    <span>6&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$28,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='8"'
+                      class="mr-2"
+                    />
+                    <span>8&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$34,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='10"'
+                      class="mr-2"
+                    />
+                    <span>10&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$40,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='12"'
+                      class="mr-2"
+                    />
+                    <span>12&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$44,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+            
+          </div>
+
+           <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Coffee & Liqueur Cakes/Coffee Cake/COFFEE_CAKE (1).jpg"
+                  alt="Coffee Cake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Coffee & Liqueur Cakes/Coffee Cake/COFFEE_CAKE (2).jpg"
+                  alt="Coffee Cake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Coffee & Liqueur Cakes/Coffee Cake/COFFEE_CAKE (3).jpg"
+                  alt="Coffee Cake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Coffee & Liqueur Cakes/Coffee Cake/COFFEE_CAKE (4).jpg"
+                  alt="Coffee Cake 4"
+                  class="slide"
+                />
+                <!-- <img
+                  src="https://grubsnsmile.com//uploads/20251018_113347_65b2d6cb.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 5"
+                  class="slide"
+                />
+                <img
+                  src="https://grubsnsmile.com//uploads/20251018_113431_b29a370a.jpeg"
+                  alt="Redvelvet and Chocolate 2 Layers 6"
+                  class="slide"
+                /> -->
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">
+                Coffee Cake
+              </h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value="Bento"
+                      class="mr-2"
+                    />
+                    <span>Bento</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$15,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='6"'
+                      class="mr-2"
+                    />
+                    <span>6&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$28,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='8"'
+                      class="mr-2"
+                    />
+                    <span>8&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$34,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='10"'
+                      class="mr-2"
+                    />
+                    <span>10&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$40,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-0"
+                      value='12"'
+                      class="mr-2"
+                    />
+                    <span>12&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$44,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+            
+          </div>
+
+          
+          <div
+            class="bg-white rounded-lg shadow-md overflow-hidden"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="slideshow-container">
+              <div class="slideshow">
+                <img
+                  src="/IMG/Coffee & Liqueur Cakes/Rum Cake/RUM_CAKE (1).jpg"
+                  alt="Rum Cake 1"
+                  class="slide active"
+                />
+                <img
+                  src="/IMG/Coffee & Liqueur Cakes/Rum Cake/RUM_CAKE (2).jpg"
+                  alt="Rum Cake 2"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Coffee & Liqueur Cakes/Rum Cake/RUM_CAKE (3).jpg"
+                  alt="Rum Cake 3"
+                  class="slide"
+                />
+                <img
+                  src="/IMG/Coffee & Liqueur Cakes/Rum Cake/RUM_CAKE (4).jpg"
+                  alt="Rum Cake 4"
+                  class="slide"
+                />
+              </div>
+              <div class="slide-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+              </div>
+              <button class="slide-nav prev" aria-label="Previous slide">
+                &#8249;
+              </button>
+              <button class="slide-nav next" aria-label="Next slide">
+                &#8250;
+              </button>
+            </div>
+
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">Rum Cake</h3>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-1"
+                      value="Bento"
+                      class="mr-2"
+                    />
+                    <span>Bento</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$9,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-1"
+                      value='6"'
+                      class="mr-2"
+                    />
+                    <span>6&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$12,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-1"
+                      value='8"'
+                      class="mr-2"
+                    />
+                    <span>8&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$15,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-1"
+                      value='10"'
+                      class="mr-2"
+                    />
+                    <span>10&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$18,000</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <label class="flex items-center">
+                    <input
+                      type="radio"
+                      name="size-1-1"
+                      value='12"'
+                      class="mr-2"
+                    />
+                    <span>12&quot;</span>
+                  </label>
+                  <span class="price-tag px-2 py-1 rounded">$20,000</span>
+                </div>
+              </div>
+
+              <div class="flex items-center space-x-4 mb-4">
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  -
+                </button>
+                <span class="quantity">1</span>
+                <button class="quantity-btn bg-gray-200 px-3 py-1 rounded">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="add-to-cart-btn w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+ 
+        </div>
+        
+
+      </div>
+    
+    </section>
+
+    <!-- Cart Section -->
+    <div id="cart" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+      <div
+        class="absolute right-0 top-0 h-full w-full md:w-1/2 lg:w-1/3 bg-white shadow-lg overflow-y-auto"
+      >
+        <div class="p-6">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold">Your Cart</h2>
+            <button id="close-cart" class="text-gray-500 hover:text-black">
+              <i data-feather="x" class="w-6 h-6"></i>
+            </button>
+          </div>
+
+          <div id="cart-items" class="space-y-4 mb-6">
+            <div class="text-center py-8 text-gray-500">
+              <i
+                data-feather="shopping-cart"
+                class="w-12 h-12 mx-auto mb-4"
+              ></i>
+              <p>Your cart is empty</p>
+            </div>
+          </div>
+
+          <div class="border-t border-gray-200 pt-4 mb-6">
+            <div class="flex justify-between mb-2">
+              <span>Subtotal:</span>
+              <span id="cart-subtotal">$0</span>
+            </div>
+            <div class="flex justify-between mb-2 text-sm text-gray-600">
+              <span>Minimum order (before delivery):</span>
+              <span id="min-order-amount">$5,000</span>
+            </div>
+            <div class="flex justify-between mb-2">
+              <span>Delivery Fee:</span>
+              <span id="delivery-fee">$0</span>
+            </div>
+            <div class="flex justify-between font-bold text-lg">
+              <span>Total:</span>
+              <span id="cart-total">$0</span>
+            </div>
+          </div>
+          <a
+            id="whatsapp-order"
+            href="https://api.whatsapp.com/send/?phone=61430401154&text&type=phone_number&app_absent=0"
+            target="_blank"
+            class="block w-full bg-green-500 text-white py-3 rounded text-center font-medium hover:bg-green-600 transition"
+          >
+            <div class="flex items-center justify-center space-x-2">
+              <i data-feather="message-circle" class="w-5 h-5"></i>
+              <span>Order via WhatsApp</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Cart Button -->
+    <button
+      id="cart-btn"
+      class="cart-btn dark-beige text-white rounded-full p-4 hover-dark-beige transition"
+    >
+      <div class="flex items-center">
+        <i data-feather="shopping-cart" class="w-6 h-6"></i>
+        <span
+          id="cart-count"
+          class="ml-2 bg-white text-black rounded-full w-6 h-6 flex items-center justify-center text-sm"
+          >0</span
+        >
+      </div>
+    </button>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <h3 class="text-xl font-bold mb-4">OneBakeVilla</h3>
+            <p class="mb-4">The centre piece</p>
+            <div class="flex space-x-4">
+              <a
+                href="https://tiktok.com/@grubsnsmile"
+                target="_blank"
+                class="hover:text-gray-300 transition"
+                ><i data-feather="video" class="w-5 h-5"></i
+              ></a>
+              <a
+                href="https://api.whatsapp.com/send/?phone=61430401154&text&type=phone_number&app_absent=0"
+                target="_blank"
+                class="hover:text-gray-300 transition"
+                ><i data-feather="phone" class="w-5 h-5"></i
+              ></a>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-4">Contact</h3>
+            <p class="mb-2">
+              <i data-feather="phone" class="w-4 h-4 inline mr-2"></i>
+              +61-430-401-154
+            </p>
+            <p>
+              <i data-feather="mail" class="w-4 h-4 inline mr-2"></i>
+              onebakevilla@gmail.com
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-4">Hours</h3>
+            <p class="mb-1">Monday - Friday: 9am - 7pm</p>
+            <p>Saturday - Sunday: 10am - 6pm</p>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500"
+        >
+          <p>&copy; 2025 OneBakeVilla. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // AOS + feather
+      AOS.init({ duration: 800, easing: "ease-in-out", once: true });
+      feather.replace();
+
+      // Config from PHP
+      const CURRENCY = "$";
+      const DELIVERY_FEE = 0;
+      const MIN_ORDER = 5000;
+      const WHATSAPP = "61430401154";
+
+      document.addEventListener("DOMContentLoaded", function () {
+        // Slideshows
+        document
+          .querySelectorAll(".slideshow-container")
+          .forEach((slideshowContainer) => {
+            const slideshow = slideshowContainer.querySelector(".slideshow");
+            if (!slideshow) return;
+            const slides = slideshow.querySelectorAll(".slide");
+            const indicators =
+              slideshowContainer.querySelectorAll(".indicator");
+            const prevBtn = slideshowContainer.querySelector(".slide-nav.prev");
+            const nextBtn = slideshowContainer.querySelector(".slide-nav.next");
+            let currentIndex = 0,
+              intervalId;
+
+            const update = () => {
+              slides.forEach((s, i) =>
+                s.classList.toggle("active", i === currentIndex)
+              );
+              indicators.forEach((d, i) =>
+                d.classList.toggle("active", i === currentIndex)
+              );
+            };
+            const start = () => {
+              clearInterval(intervalId);
+              intervalId = setInterval(() => {
+                currentIndex = (currentIndex + 1) % slides.length;
+                update();
+              }, 10000);
+            };
+            indicators.forEach((ind, i) =>
+              ind.addEventListener("click", () => {
+                currentIndex = i;
+                update();
+                start();
+              })
+            );
+            prevBtn?.addEventListener("click", () => {
+              currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+              update();
+              start();
+            });
+            nextBtn?.addEventListener("click", () => {
+              currentIndex = (currentIndex + 1) % slides.length;
+              update();
+              start();
+            });
+            slideshowContainer.addEventListener("mouseenter", () =>
+              clearInterval(intervalId)
+            );
+            slideshowContainer.addEventListener("mouseleave", start);
+            update();
+            start();
+          });
+
+        // Cart
+        const cart = [];
+        const cartBtn = document.getElementById("cart-btn");
+        const cartCount = document.getElementById("cart-count");
+        const cartContainer = document.getElementById("cart");
+        const closeCartBtn = document.getElementById("close-cart");
+        const cartItemsContainer = document.getElementById("cart-items");
+        const cartSubtotal = document.getElementById("cart-subtotal");
+        const cartTotal = document.getElementById("cart-total");
+        const whatsappOrderBtn = document.getElementById("whatsapp-order");
+        const minOrderAmountEl = document.getElementById("min-order-amount");
+
+        let LAST_TOTAL = 0;
+        let LAST_SUBTOTAL = 0;
+
+        function showToast(msg) {
+          const n = document.createElement("div");
+          n.className = "toast";
+          n.textContent = msg;
+          document.body.appendChild(n);
+          setTimeout(() => n.remove(), 2600);
+        }
+        function setCheckoutEnabled(enabled) {
+          whatsappOrderBtn.classList.toggle("disabled-btn", !enabled);
+          whatsappOrderBtn.setAttribute(
+            "aria-disabled",
+            enabled ? "false" : "true"
+          );
+        }
+
+        // Add to cart
+        document.querySelectorAll(".add-to-cart-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const itemCard = this.closest(".bg-white");
+            const itemName = itemCard.querySelector("h3").textContent.trim();
+            const activeImg =
+              itemCard.querySelector(".slideshow img.active") ||
+              itemCard.querySelector(".slideshow img");
+            const itemImage = activeImg ? activeImg.src : "";
+            const sizeInputs = itemCard.querySelectorAll('input[type="radio"]');
+
+            let selectedSize = "";
+            let selectedPrice = 0;
+            sizeInputs.forEach((input) => {
+              if (input.checked) {
+                selectedSize = input.value;
+                const priceEl = input
+                  .closest(".flex.justify-between.items-center")
+                  .querySelector(".price-tag");
+                if (priceEl) {
+                  const numeric = priceEl.textContent.replace(/[^\d]/g, "");
+                  selectedPrice = parseInt(numeric) || 0;
+                }
+              }
+            });
+            if (!selectedSize && sizeInputs.length > 0) {
+              const first = sizeInputs[0];
+              selectedSize = first.value;
+              const priceEl = first
+                .closest(".flex.justify-between.items-center")
+                .querySelector(".price-tag");
+              if (priceEl) {
+                const numeric = priceEl.textContent.replace(/[^\d]/g, "");
+                selectedPrice = parseInt(numeric) || 0;
+              }
+            }
+            const quantity =
+              parseInt(itemCard.querySelector(".quantity").textContent) || 1;
+
+            const idx = cart.findIndex(
+              (it) => it.name === itemName && it.size === selectedSize
+            );
+            if (idx > -1) cart[idx].quantity += quantity;
+            else
+              cart.push({
+                name: itemName,
+                size: selectedSize,
+                price: selectedPrice,
+                quantity,
+                image: itemImage,
+              });
+
+            updateCart();
+            showToast("Added to cart!");
+          });
+        });
+
+        // Qty buttons
+        document.querySelectorAll(".quantity-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const qtyEl = this.parentElement.querySelector(".quantity");
+            let q = parseInt(qtyEl.textContent) || 1;
+            if (this.textContent.trim() === "+") q++;
+            else if (q > 1) q--;
+            qtyEl.textContent = q;
+          });
+        });
+
+        cartBtn.addEventListener("click", () => {
+          cartContainer.classList.remove("hidden");
+          document.body.style.overflow = "hidden";
+        });
+        closeCartBtn.addEventListener("click", () => {
+          cartContainer.classList.add("hidden");
+          document.body.style.overflow = "auto";
+        });
+        cartContainer.addEventListener("click", (e) => {
+          if (e.target === cartContainer) {
+            cartContainer.classList.add("hidden");
+            document.body.style.overflow = "auto";
+          }
+        });
+
+        function updateCart() {
+          // count
+          const totalItems = cart.reduce((t, i) => t + i.quantity, 0);
+          cartCount.textContent = totalItems;
+
+          // items view
+          if (cart.length === 0) {
+            cartItemsContainer.innerHTML = `
+        <div class="text-center py-8 text-gray-500">
+          <i data-feather="shopping-cart" class="w-12 h-12 mx-auto mb-4"></i>
+          <p>Your cart is empty</p>
+        </div>`;
+            feather.replace();
+          } else {
+            cartItemsContainer.innerHTML = "";
+            cart.forEach((item, index) => {
+              const el = document.createElement("div");
+              el.className = "flex items-start border-b border-gray-200 pb-4";
+              el.innerHTML = `
+          <img src="${item.image}" alt="${
+                item.name
+              }" class="w-16 h-16 object-cover rounded mr-4">
+          <div class="flex-1">
+            <h4 class="font-medium">${item.name}</h4>
+            <p class="text-sm text-gray-500">${item.size}</p>
+            <div class="flex justify-between items-center mt-2">
+              <div class="flex items-center space-x-2">
+                <button class="cart-item-decrease px-2 py-1 bg-gray-200 rounded">-</button>
+                <span class="cart-item-quantity">${item.quantity}</span>
+                <button class="cart-item-increase px-2 py-1 bg-gray-200 rounded">+</button>
+              </div>
+              <span class="font-medium">${CURRENCY}${(
+                item.price * item.quantity
+              ).toLocaleString()}</span>
+            </div>
+          </div>
+          <button class="cart-item-remove ml-4 text-gray-400 hover:text-red-500"><i data-feather="trash-2" class="w-4 h-4"></i></button>`;
+              cartItemsContainer.appendChild(el);
+            });
+            feather.replace();
+
+            cartItemsContainer
+              .querySelectorAll(".cart-item-increase")
+              .forEach((b, i) =>
+                b.addEventListener("click", () => {
+                  cart[i].quantity++;
+                  updateCart();
+                })
+              );
+            cartItemsContainer
+              .querySelectorAll(".cart-item-decrease")
+              .forEach((b, i) =>
+                b.addEventListener("click", () => {
+                  if (cart[i].quantity > 1) {
+                    cart[i].quantity--;
+                    updateCart();
+                  }
+                })
+              );
+            cartItemsContainer
+              .querySelectorAll(".cart-item-remove")
+              .forEach((b, i) =>
+                b.addEventListener("click", () => {
+                  cart.splice(i, 1);
+                  updateCart();
+                })
+              );
+          }
+
+          // totals (SUBTOTAL for rule)
+          const subtotal = cart.reduce((t, i) => t + i.price * i.quantity, 0);
+          const total = subtotal + DELIVERY_FEE;
+          cartSubtotal.textContent = `${CURRENCY}${subtotal.toLocaleString()}`;
+          cartTotal.textContent = `${CURRENCY}${total.toLocaleString()}`;
+          if (minOrderAmountEl)
+            minOrderAmountEl.textContent = `${CURRENCY}${MIN_ORDER.toLocaleString()}`;
+          LAST_SUBTOTAL = subtotal;
+          LAST_TOTAL = total;
+
+          // WhatsApp message (still set even if disabled)
+          let msg = `Hello OneBakeVilla! I'd like to order:\n\n`;
+          cart.forEach((item) => {
+            msg += `${item.quantity}x ${item.name} (${
+              item.size
+            }) - ${CURRENCY}${(item.price * item.quantity).toLocaleString()}\n`;
+          });
+          msg += `\nTotal: ${CURRENCY}${total.toLocaleString()}\n\nDelivery address: `;
+          whatsappOrderBtn.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
+            msg
+          )}`;
+
+          // enforce minimum on SUBTOTAL (before delivery)
+          const meetsMin = MIN_ORDER <= 0 ? true : subtotal >= MIN_ORDER;
+          setCheckoutEnabled(meetsMin);
+        }
+
+        whatsappOrderBtn.addEventListener("click", function (e) {
+          const meetsMin = MIN_ORDER <= 0 ? true : LAST_SUBTOTAL >= MIN_ORDER;
+          if (!meetsMin) {
+            e.preventDefault();
+            showToast(
+              `please minimum order value must be equal to or greater than ${CURRENCY}${MIN_ORDER.toLocaleString()}, please add more items to your cart`
+            );
+          }
+        });
+
+        // initialize UI state
+        updateCart();
+      });
+    </script>
+  </body>
+</html>
